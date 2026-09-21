@@ -1,0 +1,7 @@
+[tools]
+node = "24"
+"npm:@tailwindcss/language-server" = "latest"
+"npm:@vtsls/language-server" = "latest"
+"npm:prettier" = "latest"
+"npm:vscode-langservers-extracted" = "latest"
+pnpm = "12"
