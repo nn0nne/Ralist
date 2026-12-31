@@ -1,24 +1,38 @@
 # Ralist
 
-Ralist (**Ra**dio **list**) adalah website radio online yang sederhana: pilih negara, pilih radio, dengarkan. Dimulai dari Jepang dan Indonesia.
+Ralist (**Ra**dio **list**) is a simple online radio website: pick a country, pick a station, listen.
 
-Status: tahap perencanaan. Belum ada versi yang bisa dipakai.
+## About Ralist
 
-## Arah projek
+Ralist is for people who want to explore radio by country without a complicated interface. It is still being built, and the first version will have:
 
-Baca [docs/PRD.md](docs/PRD.md) untuk visi dan lingkup, lalu [docs/DECISIONS.md](docs/DECISIONS.md) untuk keputusan dan alasannya. Usulan yang mengubah keputusan sebaiknya dibahas lewat issue sebelum membuat PR.
+- Stations from Japan and Indonesia: music, news, talk, and hobby stations.
+- Search by name, and a "Shuffle" button that plays a random station.
+- An interface in English and Indonesian.
 
-## Pengembangan
+Ralist is free, with no account and no telemetry. Audio plays directly from each station, so stations can see your IP address, as with any online radio.
 
-Butuh [devenv](https://devenv.sh).
+Station data comes from [Radio Browser](https://www.radio-browser.info/), a public domain catalog.
+
+## For contributors
+
+### Project direction
+
+Read [docs/PRD.md](docs/PRD.md) for the vision and scope, then [docs/DECISIONS.md](docs/DECISIONS.md) for the decisions and the reasons behind them. If your idea changes a decision, please open an issue before a pull request.
+
+### Development
+
+The project uses [devenv](https://devenv.sh), it is not mandatory but the project would be centered around it.
+
+Without devenv, install Node.js 24 and pnpm 12 yourself, then skip the first command.
 
 ```sh
 devenv shell
-cd web        # atau server
+cd web        # or server
 pnpm install
 pnpm dev
 ```
 
-## Lisensi
+## License
 
-Kode Ralist memakai lisensi [MIT](LICENSE). Bila kamu memakai atau mengubahnya, sebutkan projek Ralist dan tautkan ke https://github.com/nn0nne/Ralist. Sumber data radio ada di [docs/REFERENCES.md](docs/REFERENCES.md).
+Ralist's code is licensed under [MIT](LICENSE). If you use or modify it, please mention the Ralist project and link to https://github.com/nn0nne/Ralist. All data sources and their licenses are listed in [docs/REFERENCES.md](docs/REFERENCES.md).

@@ -1,33 +1,33 @@
 # Ralist
 
-Website radio online sederhana, berbasis negara. Dimulai dari Jepang dan Indonesia.
+A simple, country-based online radio website. It starts with Japan and Indonesia.
 
-## Sumber kebenaran
+## Source of truth
 
-Semua arah projek ada di `docs/`, bukan di memory agent. Baca sebelum mengubah perilaku:
+The project's direction lives in `docs/`, not in agent memory. Read the relevant file before changing behavior:
 
-- `docs/PRD.md`: visi, prinsip, lingkup per versi
-- `docs/FRD.md`: perilaku fitur
-- `docs/NFRD.md`: target kualitas
-- `docs/TAD.md`: arsitektur dan batasan teknis
-- `docs/DECISIONS.md`: keputusan beserta alasannya
-- `docs/REFERENCES.md`: sumber data dan lisensi
+- `docs/PRD.md`: vision, principles, scope per version
+- `docs/FRD.md`: feature behavior
+- `docs/NFRD.md`: quality targets
+- `docs/TAD.md`: architecture and technical constraints
+- `docs/DECISIONS.md`: decisions and their reasons
+- `docs/REFERENCES.md`: data sources and licenses
 
-Keputusan baru dari percakapan dicatat di `docs/DECISIONS.md` pada perubahan yang sama, dan dokumen terkait ikut diperbarui.
+Record new decisions from a conversation in `docs/DECISIONS.md` in the same change, and update the affected documents.
 
-## Aturan tetap
+## Standing rules
 
-- Tanpa telemetri, analytics, pelacak, atau akun.
-- Audio diputar langsung dari stasiun, tidak lewat server Ralist.
-- Server menerima ID radio dari katalog, tidak pernah URL dari pengguna.
-- Sumber data baru hanya dipakai bila lisensinya jelas, lalu dicatat di `docs/REFERENCES.md`.
-- `mise.toml` adalah artefak. Jangan dihapus atau dipakai; lingkungan kerja ada di `devenv.nix`.
+- No telemetry, analytics, trackers, or accounts.
+- Audio plays directly from the station, never through a Ralist server.
+- The server accepts station IDs from the catalog, never URLs from users.
+- Use a new data source only if its license is clear, and record it in `docs/REFERENCES.md`.
+- `mise.toml` is an artifact. Do not delete or use it; the development environment is in `devenv.nix`.
+- Everything in the repo is in US English: docs, code comments, commits, and issues. The only exception is the website's Indonesian text.
+- Website text goes in the per-language text files, never directly in components. Every key exists in both English and Indonesian.
 
-## Perintah
+## Commands
 
-Jalankan di dalam `devenv shell`. `web/` dan `server/` adalah paket pnpm terpisah.
+Run these inside `devenv shell`. `web/` and `server/` are separate pnpm packages.
 
 - `web/`: `pnpm dev`, `pnpm build`, `pnpm lint`
 - `server/`: `pnpm dev`, `pnpm build`
-
-Docs ditulis dalam bahasa Indonesia.

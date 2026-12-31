@@ -2,67 +2,68 @@
 
 Status: draft, 2026-12-31
 
-## Visi
+## Vision
 
-Ralist (**Ra**dio **list**) adalah website radio online dengan UI sederhana. Pengguna memilih negara, melihat daftar radionya, lalu mendengarkan.
+Ralist (**Ra**dio **list**) is an online radio website with a simple UI. Users pick a country, see its stations, and listen.
 
-## Prinsip
+## Principles
 
-- **Bebas dan open source sampai ke intinya.** Kode berlisensi MIT.
-- **Tanpa telemetri.** Tidak ada analytics, pelacak, atau akun, selamanya.
-- **Semua radio diterima.** Musik, berita, obrolan, dan radio hobi masuk selama bisa diputar.
+- **Free and open source to the core.** The code is MIT licensed.
+- **No telemetry.** No analytics, trackers, or accounts, ever.
+- **Every station is welcome.** Music, news, talk, and hobby stations are all included as long as they can be played.
 
-Alasan setiap keputusan dicatat di [DECISIONS](DECISIONS.md).
+The reason for each decision is recorded in [DECISIONS](DECISIONS.md).
 
-## Masalah
+## Problem
 
-[Radio Garden](https://radio.garden) punya katalog yang bagus, tetapi globe 3D terasa berlebihan untuk pengguna yang hanya ingin menjelajahi radio di satu atau dua negara. Sebaliknya, daftar polos menghilangkan rasa "sedang berkunjung ke suatu tempat" dan unsur kebetulan yang membuat globe menyenangkan.
+[Radio Garden](https://radio.garden) has a great catalog, but its 3D globe feels like overkill for someone who only wants to explore stations in one or two countries. A plain list, on the other hand, loses the feeling of visiting a place and the element of chance that make the globe fun.
 
-## Pengguna
+## Users
 
-Pengguna pertama adalah pemilik projek: menjelajah radio per negara, bukan per genre, terutama Jepang dan Indonesia.
+The first user is the project owner, who explores radio by country rather than by genre, mainly Japan and Indonesia.
 
-## Arah UI: jembatan antara globe dan list
+## UI direction: a bridge between globe and list
 
-Yang dipertahankan dari globe adalah rasa tempat dan kebetulan, bukan globe-nya.
+What we keep from the globe is the sense of place and chance, not the globe itself.
 
-1. **List sebagai layar utama.** Cepat, mudah diakses, dan nyaman di ponsel.
-2. **Rasa tempat.** Setiap negara menampilkan jam lokalnya. Radio menampilkan wilayahnya bila datanya ada.
-3. **Kebetulan.** Tombol "Acak" memutar satu radio acak dari negara yang dipilih.
-4. **Peta datar per negara, menyusul.** Peta 2D wilayah (provinsi atau prefektur) berfungsi sebagai filter untuk list, bukan pengganti list.
+1. **The list is the main screen.** It is fast, accessible, and comfortable on a phone.
+2. **Sense of place.** Each country shows its local time. Stations show their region when the data exists.
+3. **Chance.** A "Shuffle" button plays a random station from the selected country.
+4. **A flat map per country, later.** A 2D map of regions (provinces or prefectures) filters the list. It does not replace it.
 
-Peta tidak masuk rilis pertama karena data lokasinya belum cukup: hanya 22 dari 150 radio Jepang dan 242 dari 646 radio Indonesia yang punya koordinat.
+The map is not in the first release because the location data is too thin: only 22 of 150 Japanese stations and 242 of 646 Indonesian stations have coordinates.
 
-## Lingkup per versi
+## Scope per version
 
-| Versi | Isi                                                                                 |
-| ----- | ----------------------------------------------------------------------------------- |
-| 0.1   | Katalog Jepang dan Indonesia, list, cari nama, putar, acak, deploy ke Vercel        |
-| 0.2   | Self-host milik pemilik projek, metadata lagu yang sedang diputar (judul dan artis) |
-| 0.3   | PWA: bisa dipasang, kontrol media di layar kunci                                    |
-| Nanti | Peta datar per negara, negara lain, Android Auto                                    |
+| Version | Contents                                                                                                              |
+| ------- | --------------------------------------------------------------------------------------------------------------------- |
+| 0.1     | Japan and Indonesia catalog, list, search by name, playback, shuffle, English and Indonesian UI, deployment to Vercel |
+| 0.2     | Self-hosting by the project owner, metadata for the current song (title and artist)                                   |
+| 0.3     | PWA: installable, media controls on the lock screen                                                                   |
+| Later   | Flat map per country, more countries, Android Auto                                                                    |
 
-## Di luar lingkup
+## Out of scope
 
-- Akun pengguna, komentar, dan fitur sosial.
-- Filter genre.
-- Globe 3D.
-- Merekam atau menyiarkan ulang audio.
-- Pendaftaran ke Google Search, untuk awal.
-- Panduan self-host untuk orang lain. Boleh dilakukan, tetapi bukan prioritas.
+- User accounts, comments, and social features.
+- Genre filters.
+- A 3D globe.
+- Recording or rebroadcasting audio.
+- Registering with Google Search, for now.
+- A self-hosting guide for other people. Self-hosting is allowed, but it is not a priority.
+- A third UI language, unless someone volunteers to maintain it.
 
-## Kriteria sukses 0.1
+## Success criteria for 0.1
 
-- Dari membuka website sampai radio berbunyi cukup dua kali klik: pilih negara, pilih radio.
-- Website bisa dibuka dari tautan di repo GitHub.
-- Pemilik projek memakainya untuk mendengarkan radio Jepang dan Indonesia sehari-hari.
+- Going from opening the website to hearing a station takes two clicks: pick a country, pick a station.
+- The website can be opened from a link in the GitHub repo.
+- The project owner uses it for everyday listening to Japanese and Indonesian radio.
 
-## Risiko
+## Risks
 
-| Risiko                                                                           | Penanganan                                                  |
-| -------------------------------------------------------------------------------- | ----------------------------------------------------------- |
-| Katalog Jepang kecil, dan sebagian isinya radio hobi, bukan siaran FM/AM Jepang  | Terima semuanya; cari sumber tambahan yang lisensinya jelas |
-| Sebagian radio hanya tersedia lewat HTTP dan tidak bisa diputar di halaman HTTPS | Coba versi HTTPS saat sinkronisasi; sisanya tidak masuk     |
-| Stream mati                                                                      | Sinkronisasi berkala dan pesan error yang jelas             |
-| Stasiun meminta radionya dihapus                                                 | Hapus lewat daftar blokir katalog                           |
-| Android Auto tidak bisa dicapai lewat PWA                                        | Lihat keputusan 6 di [TAD](TAD.md)                          |
+| Risk                                                                                                  | Response                                                      |
+| ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| The Japanese catalog is small, and part of it is hobby stations rather than Japanese FM/AM broadcasts | Accept everything; look for more sources with a clear license |
+| Some stations are only available over HTTP and cannot play on an HTTPS page                           | Try the HTTPS version during sync; the rest are left out      |
+| Dead streams                                                                                          | Regular sync and clear error messages                         |
+| A station asks to be removed                                                                          | Remove it through the catalog blocklist                       |
+| Android Auto is out of reach for a PWA                                                                | See decision 6 in the [TAD](TAD.md)                           |

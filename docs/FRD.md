@@ -1,60 +1,71 @@
 # FRD: Ralist
 
-Status: draft, 2026-12-31. Konteks ada di [PRD](PRD.md).
+Status: draft, 2026-12-31. See the [PRD](PRD.md) for context.
 
-## Versi 0.1
+IDs are permanent, so they do not always follow version order.
 
-### FR-01 Memilih negara
+## Version 0.1
 
-- Pengguna dapat memilih Jepang atau Indonesia.
-- Setiap negara menampilkan nama, jumlah radio, dan jam lokal. Indonesia memakai WIB sebagai jam lokal.
-- Negara tersimpan di URL, sehingga halaman bisa dibagikan dan tombol kembali berfungsi.
+### FR-01 Pick a country
 
-### FR-02 Melihat daftar radio
+- Users can pick Japan or Indonesia.
+- Each country shows its name, number of stations, and local time. Indonesia uses WIB as its local time.
+- The country is stored in the URL, so pages can be shared and the back button works.
 
-- Daftar menampilkan nama radio, logo bila ada, dan wilayah bila ada.
-- Logo yang gagal dimuat diganti dengan tampilan bawaan.
-- Urutan awal berdasarkan popularitas dari sumber data.
-- Semua jenis radio ditampilkan, termasuk berita, obrolan, dan radio hobi.
+### FR-02 Browse the station list
 
-### FR-03 Mencari radio
+- The list shows the station name, its logo if available, and its region if available.
+- A logo that fails to load is replaced by a default image.
+- The initial order follows popularity in the source data.
+- All kinds of stations are shown, including news, talk, and hobby stations.
 
-- Pengguna dapat menyaring daftar berdasarkan nama. Huruf besar dan kecil dianggap sama.
-- Bila tidak ada hasil, tampil pesan kosong.
+### FR-03 Search stations
 
-### FR-04 Memutar radio
+- Users can filter the list by name. The search is not case sensitive.
+- If nothing matches, an empty message is shown.
 
-- Klik pada radio langsung memutarnya dan menghentikan radio sebelumnya.
-- Pemutar selalu terlihat dan berisi nama radio, putar/berhenti, dan volume.
-- Pemutar menampilkan status: memuat, memutar, berhenti, atau gagal.
-- Berpindah negara tidak menghentikan radio yang sedang diputar.
-- Menekan putar setelah berhenti menyambung ke siaran langsung, bukan melanjutkan buffer lama.
+### FR-04 Play a station
 
-### FR-05 Menangani stream gagal
+- Clicking a station plays it immediately and stops the previous one.
+- The player is always visible and contains the station name, play/stop, and volume.
+- The player shows its state: loading, playing, stopped, or failed.
+- Switching countries does not stop the current station.
+- Pressing play after a stop joins the live broadcast instead of resuming an old buffer.
 
-- Bila stream gagal atau tidak berbunyi dalam 15 detik, tampil pesan gagal dan tombol coba lagi.
-- Ralist tidak berpindah ke radio lain secara otomatis.
+### FR-05 Handle failed streams
 
-### FR-06 Memutar acak
+- If a stream fails or produces no sound within 15 seconds, a failure message and a retry button are shown.
+- Ralist never switches to another station on its own.
 
-- Tombol "Acak" memutar satu radio acak dari negara yang dipilih, selain radio yang sedang diputar.
+### FR-06 Shuffle
 
-### FR-07 Atribusi sumber
+- The "Shuffle" button plays a random station from the selected country, other than the one currently playing.
 
-- Website menampilkan sumber katalog beserta tautannya, sesuai [REFERENCES](REFERENCES.md).
+### FR-07 Source attribution
 
-## Versi 0.2
+- The website shows the catalog source with a link, as listed in [REFERENCES](REFERENCES.md).
 
-### FR-08 Lagu yang sedang diputar
+### FR-10 UI language
 
-- Pemutar menampilkan judul dan artis bila stream menyediakannya.
-- Teks diperbarui paling lambat 30 detik setelah lagu berganti.
-- Bila metadata tidak ada, pemutar hanya menampilkan nama radio, tanpa pesan error.
+- The UI is available in English and Indonesian.
+- On the first visit, Ralist uses the first supported language in the browser's language list. If none is supported, it uses English.
+- An EN/ID switch is always easy to find. A choice made there is remembered in the browser and overrides the browser's language.
+- Switching languages does not stop the current station.
+- The page's `lang` attribute follows the active language.
+- Station names, song titles, and regions are shown as they come from the source, without translation.
 
-## Versi 0.3
+## Version 0.2
+
+### FR-08 Current song
+
+- The player shows the title and artist if the stream provides them.
+- The text updates at most 30 seconds after the song changes.
+- If there is no metadata, the player shows only the station name, with no error message.
+
+## Version 0.3
 
 ### FR-09 PWA
 
-- Website dapat dipasang di Android dan desktop.
-- Kontrol media sistem menampilkan nama radio, lagu bila ada, serta tombol putar dan berhenti.
-- Tanpa koneksi, aplikasi tetap terbuka dan menjelaskan bahwa radio butuh internet.
+- The website can be installed on Android and desktop.
+- System media controls show the station name, the song if available, and play and stop buttons.
+- Without a connection, the app still opens and explains that radio needs the internet.

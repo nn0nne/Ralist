@@ -1,20 +1,21 @@
 # NFRD: Ralist
 
-Status: draft, 2026-12-31. Angka target adalah usulan awal.
+Status: draft, 2026-12-31. Target numbers are initial proposals.
 
-| ID     | Kebutuhan                | Target                                                                                                                    | Cara cek                                                      |
-| ------ | ------------------------ | ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
-| NFR-01 | Halaman cepat            | LCP di bawah 2,5 detik pada profil ponsel Lighthouse                                                                      | Lighthouse                                                    |
-| NFR-02 | Ukuran kecil             | JavaScript awal di bawah 150 KB gzip, tanpa hls.js                                                                        | Hasil `pnpm build`                                            |
-| NFR-03 | Katalog segar            | Sinkronisasi mingguan; radio yang ditandai rusak oleh sumber tidak masuk                                                  | Tanggal sinkronisasi di katalog                               |
-| NFR-04 | Aman                     | Semua stream memakai HTTPS; server tidak menerima URL bebas dari pengguna                                                 | Tes katalog dan tes endpoint                                  |
-| NFR-05 | Aksesibel                | Semua fungsi bisa dipakai dengan keyboard; kontras memenuhi WCAG 2.2 AA                                                   | Cek manual dan axe                                            |
-| NFR-06 | Kompatibel               | Dua versi terbaru Chrome, Firefox, dan Safari, termasuk Chrome Android dan Safari iOS                                     | Cek manual per rilis                                          |
-| NFR-07 | Tanpa telemetri          | Tanpa akun, pelacak, analytics, dan laporan klik ke Radio Browser. Request hanya ke Ralist, server stasiun, dan host logo | Tinjau request jaringan                                       |
-| NFR-08 | Murah dan mudah dipindah | Muat dalam paket Vercel Hobby; audio tidak lewat server Ralist; `web/` tidak bergantung pada fitur khusus Vercel          | Dashboard Vercel; jalankan hasil build di server statis biasa |
+| ID     | Requirement           | Target                                                                                                                           | How to check                                                    |
+| ------ | --------------------- | -------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
+| NFR-01 | Fast pages            | LCP under 2.5 seconds on the Lighthouse mobile profile                                                                           | Lighthouse                                                      |
+| NFR-02 | Small size            | Initial JavaScript under 150 KB gzipped, without hls.js                                                                          | `pnpm build` output                                             |
+| NFR-03 | Fresh catalog         | Weekly sync; stations the source marks as broken are left out                                                                    | Sync date in the catalog                                        |
+| NFR-04 | Secure                | Every stream uses HTTPS; the server does not accept arbitrary URLs from users                                                    | Catalog tests and endpoint tests                                |
+| NFR-05 | Accessible            | Every feature works with a keyboard; contrast meets WCAG 2.2 AA                                                                  | Manual check and axe                                            |
+| NFR-06 | Compatible            | The latest two versions of Chrome, Firefox, and Safari, including Chrome on Android and Safari on iOS                            | Manual check per release                                        |
+| NFR-07 | No telemetry          | No accounts, trackers, analytics, or click reports to Radio Browser. Requests go only to Ralist, station servers, and logo hosts | Review network requests                                         |
+| NFR-08 | Cheap and portable    | Fits the Vercel Hobby plan; audio does not pass through a Ralist server; `web/` does not depend on Vercel-specific features      | Vercel dashboard; run the build output on a plain static server |
+| NFR-10 | Complete translations | A text key missing from English or Indonesian fails the build                                                                    | `pnpm build`                                                    |
 
-## Catatan
+## Notes
 
-- Browser mengirim request langsung ke server stasiun, sehingga stasiun dapat melihat alamat IP pendengar. Hal yang sama berlaku untuk host logo. Hal ini perlu disebut di halaman tentang.
-- Vercel mencatat request di sisinya sendiri. Ralist tidak mengaktifkan Vercel Analytics. Self-host menghilangkan ketergantungan ini.
-- Ketersediaan stream bergantung pada stasiun, sehingga tidak ada target uptime untuk audio.
+- The browser sends requests directly to station servers, so stations can see the listener's IP address. The same applies to logo hosts. The about page must mention this.
+- Vercel logs requests on its side. Ralist does not enable Vercel Analytics. Self-hosting removes this dependency.
+- Stream availability depends on the stations, so there is no uptime target for audio.

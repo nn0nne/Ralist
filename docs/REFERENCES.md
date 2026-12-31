@@ -1,33 +1,33 @@
-# Referensi dan Lisensi
+# References and Licenses
 
-Dicek pada 2026-12-31.
+Checked on 2026-12-31.
 
-## Sumber katalog
+## Catalog sources
 
-| Sumber                                                                                    | Lisensi                 | Jepang | Indonesia    | Status                                             |
-| ----------------------------------------------------------------------------------------- | ----------------------- | ------ | ------------ | -------------------------------------------------- |
-| [Radio Browser](https://www.radio-browser.info/) ([API](https://api.radio-browser.info/)) | Data domain publik      | 150    | 646          | Dipakai                                            |
-| [iprd-org/iprd](https://github.com/iprd-org/iprd)                                         | MIT                     | 35     | 104          | Kandidat tambahan                                  |
-| [AlonDrilich/radio-playlists](https://github.com/AlonDrilich/radio-playlists)             | Data CC0 1.0, skrip MIT | 141    | 300 dari 635 | Referensi saja; datanya berasal dari Radio Browser |
+| Source                                                                                    | License                   | Japan | Indonesia  | Status                                            |
+| ----------------------------------------------------------------------------------------- | ------------------------- | ----- | ---------- | ------------------------------------------------- |
+| [Radio Browser](https://www.radio-browser.info/) ([API](https://api.radio-browser.info/)) | Public domain data        | 150   | 646        | In use                                            |
+| [iprd-org/iprd](https://github.com/iprd-org/iprd)                                         | MIT                       | 35    | 104        | Candidate for additional data                     |
+| [AlonDrilich/radio-playlists](https://github.com/AlonDrilich/radio-playlists)             | CC0 1.0 data, MIT scripts | 141   | 300 of 635 | Reference only; its data comes from Radio Browser |
 
-Kode server Radio Browser berlisensi AGPL-3.0, bukan MIT. Ralist hanya memakai datanya dan tidak menyalin kodenya, sehingga lisensi MIT untuk Ralist tidak terpengaruh.
+Radio Browser's server code is licensed under AGPL-3.0, not MIT. Ralist uses only its data and copies none of its code, so Ralist's MIT license is not affected.
 
-Bila data IPRD dipakai, teks lisensi MIT dan hak ciptanya wajib disertakan di repo.
+If IPRD data is used, its MIT license text and copyright notice must be included in the repo.
 
-## Tidak dipakai
+## Not used
 
-| Sumber                                                                       | Alasan                                                                               |
-| ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| [Radio Garden](https://radio.garden)                                         | Hanya inspirasi UI. Katalognya tidak disalin karena tidak ada izin yang kami ketahui |
-| [Gist eRQee](https://gist.github.com/eRQee/557f53e75f943391e21918233b5ee4b9) | Tidak ada lisensi yang terlihat                                                      |
+| Source                                                                         | Reason                                                                                   |
+| ------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------- |
+| [Radio Garden](https://radio.garden)                                           | UI inspiration only. Its catalog is not copied because we know of no permission to do so |
+| [eRQee's gist](https://gist.github.com/eRQee/557f53e75f943391e21918233b5ee4b9) | No visible license                                                                       |
 
-## Batas lisensi
+## License limits
 
-Lisensi di atas mencakup data katalog, bukan siarannya. Hak atas audio, nama, dan logo tetap milik setiap stasiun. Ralist hanya menautkan ke stream publik dan tidak menyimpan atau menyiarkan ulang audio.
+The licenses above cover the catalog data, not the broadcasts. Rights to audio, names, and logos stay with each station. Ralist only links to public streams and does not store or rebroadcast audio.
 
-## Dokumentasi teknis
+## Technical documentation
 
 - [Android: media apps for cars](https://developer.android.com/training/cars/media)
 - [Vercel: fair use guidelines](https://vercel.com/docs/limits/fair-use-guidelines)
 - [devenv](https://devenv.sh)
-- [Kode server Radio Browser](https://gitlab.com/radiobrowser/radiobrowser-api-rust)
+- [Radio Browser server code](https://gitlab.com/radiobrowser/radiobrowser-api-rust)
