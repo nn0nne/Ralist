@@ -17,7 +17,8 @@ IDs are permanent, so they do not always follow version order.
 
 - The list shows the station name, its logo if available, and its region if available. The merged list also shows the country.
 - A logo that fails to load is replaced by a default image (Ralist logo).
-- The initial order follows popularity in the source data. From 0.2 users can change it, see FR-11.
+- In a country, the initial order follows popularity in the source data. From 0.2 users can change it, see FR-11.
+- The merged list alternates between countries, each in its own popularity order. A visible note says that this is a mix of countries and not an overall popularity ranking.
 - All kinds of stations are shown, including news, talk, and hobby stations.
 
 ### FR-03 Search stations
@@ -50,7 +51,7 @@ IDs are permanent, so they do not always follow version order.
 ### FR-07 Source attribution
 
 - The website shows the catalog source with a link, as listed in [REFERENCES](REFERENCES.md). Links to the stations themselves are in FR-12.
-- The about page gives stations a way to contact the project owner, for example to ask for removal.
+- The about page links to GitHub Issues, where stations can contact the project owner, for example to ask for removal.
 
 ### FR-10 UI language
 
@@ -88,6 +89,7 @@ IDs are permanent, so they do not always follow version order.
 
 ### FR-11 Sort the list
 
+- The merged list starts in the mixed order from FR-02. Sorting it by popularity gives the overall ranking, without mixing.
 - Users can sort by popularity, name, bitrate (lowest first), or random order. In the merged list they can also sort by country.
 - Sorting works in every list and together with search.
 - Random order is created once and then stays the same while the user scrolls, changes pages, searches, or goes back, so no station is repeated or skipped. A button creates a new random order and users reset to the first page.

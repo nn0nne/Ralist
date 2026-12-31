@@ -27,6 +27,8 @@ Read [docs/PRD.md](docs/PRD.md) for the vision and scope, then [docs/DECISIONS.m
 
 ### Development
 
+The work for the next version is split into tasks in [docs/plans/v0.1.md](docs/plans/v0.1.md).
+
 The project uses [devenv](https://devenv.sh), it is not mandatory but the project would be centered around it.
 
 Without devenv, install Node.js 24 and pnpm 12 yourself, then skip the first command.

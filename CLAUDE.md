@@ -12,6 +12,7 @@ The project's direction lives in `docs/`, not in agent memory, so any changes to
 - `docs/TAD.md`: architecture and technical constraints
 - `docs/DECISIONS.md`: decisions and their reasons
 - `docs/REFERENCES.md`: data sources and licenses
+- `docs/plans/`: one implementation plan per version, split into tasks
 
 Record new decisions from a conversation in `docs/DECISIONS.md` in the same change, and update the affected documents.
 
@@ -29,10 +30,16 @@ Record new decisions from a conversation in `docs/DECISIONS.md` in the same chan
 - Treat imported like files and catalog data as untrusted input.
 - Website text goes in the per-language text files, never directly in components. Every key exists in both English and Indonesian.
 
+## Workflow
+
+- Work on one task from the current plan in `docs/plans/` per session, and tick it in the same commit.
+- Planning and reviews use Opus. Implementation uses Sonnet.
+- Reviews happen in a new session: once per version, plus the extra checkpoint in the 0.1 plan.
+
 ## Commands
 
 Run these inside `devenv shell`. `web/` and `server/` are separate pnpm packages.
 
-- Formatting: `prettier --write <files>`
+- Formatting: `prettier --write <files>`. A git hook from `devenv.nix` also does this on commit; if it changes a file, stage it and commit again
 - `web/`: `pnpm dev`, `pnpm build`, `pnpm lint`
 - `server/`: `pnpm dev`, `pnpm build`
