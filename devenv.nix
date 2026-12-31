@@ -10,4 +10,7 @@
     tailwindcss-language-server
     vscode-langservers-extracted
   ];
+
+  # Formats staged files on commit. If a file changes, the commit stops so it can be staged again.
+  git-hooks.hooks.prettier.enable = true;
 }
