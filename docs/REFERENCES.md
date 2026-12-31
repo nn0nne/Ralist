@@ -29,5 +29,7 @@ The licenses above cover the catalog data, not the broadcasts. Rights to audio, 
 
 - [Android: media apps for cars](https://developer.android.com/training/cars/media)
 - [Vercel: fair use guidelines](https://vercel.com/docs/limits/fair-use-guidelines)
+- [Vercel: Cloudflare in front of Vercel](https://vercel.com/docs/integrations/cloudflare)
+- [Cloudflare: cookies](https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/)
 - [devenv](https://devenv.sh)
 - [Radio Browser server code](https://gitlab.com/radiobrowser/radiobrowser-api-rust)

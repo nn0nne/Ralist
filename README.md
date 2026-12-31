@@ -7,10 +7,15 @@ Ralist (**Ra**dio **list**) is a simple online radio website: pick a country, pi
 Ralist is for people who want to explore radio by country without a complicated interface. It is still being built, and the first version will have:
 
 - Stations from Japan and Indonesia: music, news, talk, and hobby stations.
-- Search by name, and a "Shuffle" button that plays a random station.
+- One list with every station, which you can narrow to a country and search by name or category.
+- A "Shuffle" button that plays a random station.
+- A link to each station's official website, so you can support it directly.
+- Light and dark themes.
 - An interface in English and Indonesian.
 
-Ralist is free, with no account and no telemetry. Audio plays directly from each station, so stations can see your IP address, as with any online radio.
+Later versions add sorting, a category filter, liked stations that you can export and share, and saving the song that is playing.
+
+Ralist is free, with no account, no cookies of its own, and no telemetry. Audio plays directly from each station, so stations can see your IP address, as with any online radio.
 
 Station data comes from [Radio Browser](https://www.radio-browser.info/), a public domain catalog.
 
